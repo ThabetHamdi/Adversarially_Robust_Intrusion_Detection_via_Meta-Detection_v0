@@ -171,6 +171,3 @@ Contributions welcome! Areas for improvement:
 - Cross-dataset validation
 - Real-world deployment considerations
 
-## Contact
-
-For questions or collaboration: [Your Contact Info]
