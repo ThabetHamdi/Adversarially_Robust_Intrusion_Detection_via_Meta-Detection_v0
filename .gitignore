@@ -30,6 +30,8 @@ models/*.pth
 # Results
 results/*.png
 results/*.pdf
+results/*.npy
+results/*.npz
 
 # OS
 .DS_Store
