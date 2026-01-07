@@ -39,6 +39,14 @@ adversarial-ids/
 │   ├── gradient_analysis.py   # Gradient norm analysis
 │   ├── meta_detector.py       # Meta-detection training
 │   └── full_comparison.py     # Complete evaluation pipeline
+│   ├── prepare_friday_ddos.py             # Create Friday DDoS binary CSV (processed)
+│   ├── prepare_thursday_webattacks.py     # Create Thursday WebAttacks binary CSV (processed)
+│   ├── merge_datasets.py                  # Merge Friday + Thursday datasets
+│   ├── train_ids_merged.py                # Train IDS on merged dataset
+│   ├── layer_entropy_gradient_analysis.py # Layer entropy/gradient analysis (Friday)
+│   ├── layer_entropy_gradient_analysis_merged.py # Layer entropy/gradient analysis (Fri+Thu)
+│   ├── plot_layer_behavior.py             # Plot layer entropy/gradient comparisons
+│   └── plot_comparison_fri_vs_fri_thu.py  # Plot cross-dataset robustness comparisons
 └── requirements.txt
 ```
 
@@ -93,11 +101,30 @@ python src/test_fgsm.py
 python src/entropy_analysis.py      # Visualize entropy distributions
 python src/gradient_analysis.py     # Visualize gradient norms
 python src/meta_detector.py         # Train and evaluate meta-detector
+python src/layer_entropy_gradient_analysis.py          # Save layer entropy/gradient (Friday)
+python src/layer_entropy_gradient_analysis_merged.py   # Save layer entropy/gradient (Fri+Thu)
 ```
 
 ### 5. Full Evaluation
 ```bash
 python src/full_comparison.py
+```
+
+### 6. Cross-Dataset (Fri + Thu) Pipeline
+
+This pipeline prepares two binary datasets (Friday DDoS and Thursday Web Attacks), merges them, and trains a PyTorch IDS on the merged data.
+
+```bash
+python src/prepare_friday_ddos.py
+python src/prepare_thursday_webattacks.py
+python src/merge_datasets.py
+python src/train_ids_merged.py
+```
+
+Optional: plot cross-dataset comparisons (entropy robustness figure):
+
+```bash
+python src/plot_comparison_fri_vs_fri_thu.py
 ```
 
 ## Methodology
